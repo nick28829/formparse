@@ -221,7 +221,10 @@ class Formula:
         except KeyError as exception:
             raise FormulaSyntaxError('Operations of this type are not supported') from exception
 
-        return evaluator(left_value, right_value)
+        result = evaluator(left_value, right_value)
+        if isinstance(result, complex):
+            raise FormulaRuntimeError('The result is not a real number.')
+        return result
 
     def _eval_unaryop(self, source: str, node: ast.UnaryOp, args: Dict[str, Any]) -> float:
         operand_value = self._eval_node(source, node.operand, args)
